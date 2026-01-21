@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::script})}"
+>
+  <head>
+    <title>Add contacts</title>
+  </head>
+
+  <body>
+    <div id="content">
+      <!-- sidebar : if user is logged in -->
+      <div th:if="${loggedInUser}">
+        <div th:replace="~{user/sidebar :: sidebar}"></div>
+      </div>
+
+      <div class="sm:pl-64 pt-20">
+        <div class="grid grid-cols-12">
+          <div class="col-span-3"></div>
+          <div class="col-span-12 md:col-span-6">
+            <div
+              class="card bg-white dark:text-white dark:bg-gray-500 rounded bg-neutral-primary-soft w-full max-w-2xl p-6 mx-auto border border-default rounded-base shadow-xs hover:bg-neutral-secondary-medium"
+            >
+              <div th:replace="~{message :: messagebox}"></div>
+              <h1 class="text-2xl font-semibold text-left">Add New Contact</h1>
+              <p class="text-gray-500 dark:text-gray-900 text-left">
+                This contact will be saved on cloud...
+              </p>
+
+              <form
+                action=""
+                class="mt-8"
+                th:action="@{'/user/contacts/add'}"
+                method="post"
+                th:object="${contactForm}"
+                enctype="multipart/form-data"
+              >
+                <!-- name -->
+                <div class="mb-3">
+                  <label
+                    for="input-group-1"
+                    class="block mb-2.5 text-sm font-medium text-heading text-left"
+                    >Contact Name</label
+                  >
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none"
+                    >
+                      <i class="fa-regular fa-user h-4 w-4"></i>
+                    </div>
+                    <input
+                      th:field="*{name}"
+                      type="text"
+                      class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+                      placeholder="Name"
+                    />
+                  </div>
+                  <p
+                    class="text-red-500 text-left"
+                    th:if="${#fields.hasErrors('name')}"
+                    th:errors="*{name}"
+                  >
+                    Invalid name
+                  </p>
+                </div>
+
+                <!-- email -->
+                <div class="mb-3">
+                  <label
+                    for="input-group-1"
+                    class="block mb-2.5 text-sm font-medium text-heading text-left"
+                    >Contact Email</label
+                  >
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none"
+                    >
+                      <i class="fa-regular fa-envelope h-4 w-4"></i>
+                    </div>
+                    <input
+                      th:field="*{email}"
+                      type="text"
+                      class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+                      placeholder="example@gmail.com"
+                    />
+                  </div>
+                  <p
+                    class="text-red-500 text-left"
+                    th:if="${#fields.hasErrors('email')}"
+                    th:errors="*{email}"
+                  >
+                    Invalid email
+                  </p>
+                </div>
+
+                <!-- contact phone -->
+                <div class="mb-3">
+                  <label
+                    for="input-group-1"
+                    class="block mb-2.5 text-sm font-medium text-heading text-left"
+                    >Contact Phone</label
+                  >
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none"
+                    >
+                      <i class="fa-solid w-4 h-4 fa-phone"></i>
+                    </div>
+                    <input
+                      th:field="*{phoneNumber}"
+                      type="text"
+                      class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+                      placeholder="1234567890"
+                    />
+                  </div>
+                  <p
+                    class="text-red-500 text-left"
+                    th:if="${#fields.hasErrors('phoneNumber')}"
+                    th:errors="*{phoneNumber}"
+                  >
+                    Invalid phoneNumber
+                  </p>
+                </div>
+
+                <!-- address -->
+                <div class="mb-3">
+                  <label
+                    for="message"
+                    class="block mb-2.5 text-sm font-medium text-heading text-left"
+                    >Contact Address</label
+                  >
+                  <textarea
+                    th:field="*{address}"
+                    rows="4"
+                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body"
+                    placeholder="Write your thoughts here..."
+                  ></textarea>
+                  <p
+                    class="text-red-500 text-left"
+                    th:if="${#fields.hasErrors('address')}"
+                    th:errors="*{address}"
+                  >
+                    Invalid address
+                  </p>
+                </div>
+
+                <!-- description -->
+                <div class="mb-3">
+                  <label
+                    for="message"
+                    class="block mb-2.5 text-sm font-medium text-heading text-left"
+                    >Contact Description</label
+                  >
+                  <textarea
+                    th:field="*{description}"
+                    rows="4"
+                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body"
+                    placeholder="Write your thoughts here..."
+                  ></textarea>
+                </div>
+
+                <!-- social (linkedin) link -->
+                <div class="mb-3">
+                  <div class="w-full">
+                    <div class="mb-3">
+                      <label
+                        for="input-group-1"
+                        class="block mb-2.5 text-sm font-medium text-heading text-left"
+                        >LinkedIn link</label
+                      >
+                      <div class="relative">
+                        <div
+                          class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none"
+                        >
+                          <i class="fa-brands h-4 w-4 fa-linkedin"></i>
+                        </div>
+                        <input
+                          th:field="*{linkedInLink}"
+                          type="text"
+                          class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+                          placeholder="example.linkedin.com"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- contact image upload -->
+                <div class="mb-3">
+                  <label
+                    for="contact_image"
+                    class="block mb-2 text-sm font-medium text-heading text-left"
+                  >
+                    Upload Contact Image
+                  </label>
+
+                  <input
+                    th:field="*{contactImage}"
+                    type="file"
+                    id="image_file_input"
+                    class="block w-full text-sm text-heading border border-default-medium rounded-base shadow-xs bg-neutral-secondary-soft cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand file:mr-4 file:py-2 file:px-4 file:rounded-l-base file:border-0 file:text-sm file:font-semibold file:bg-gray-400 file:text-gray-700 hover:file:bg-gray-300 dark:bg-gray-800 dark:text-white dark:file:bg-gray-700 dark:file:text-white dark:hover:file:bg-gray-600"
+                  />
+                  <img class="max-h-52 mx-auto rounded-lg shadow" src="" id="upload_image_preview" alt="" />
+
+                  <p
+                    class="text-red-500 text-left"
+                    th:if="${#fields.hasErrors('contactImage')}"
+                    th:errors="*{contactImage}"
+                  >
+                    Invalid image 
+                  </p>
+                </div>
+
+                <!-- favourite Contact -->
+                <div class="mb-3">
+                  <div class="flex items-center mb-4">
+                    <input
+                      th:field="*{favourite}"
+                      type="checkbox"
+                      class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft"
+                    />
+                    <label
+                      for="default-checkbox"
+                      class="select-none ms-2 text-sm font-medium text-heading"
+                      >Favourite Contact ?</label
+                    >
+                  </div>
+                </div>
+
+                <div class="button-container text-center">
+                  <button
+                    type="submit"
+                    class="px-3 py-2 dark:bg-blue-600 hover:dark:bg-blue-700 rounded bg-black text-white"
+                  >
+                    Add Contact
+                  </button>
+
+                  <button
+                    type="reset"
+                    class="px-3 py-2 dark:bg-blue-600 hover:dark:bg-blue-700 rounded bg-black text-white"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <script th:src="@{'/static/js/admin.js'}"></script>
+      -->
+    <script th:src="@{'/js/admin.js'}"></script>
+    <!-- <script>
+      console.log("Profile page loaded");
+    </script> -->
+
+
+  </body>
+</html>

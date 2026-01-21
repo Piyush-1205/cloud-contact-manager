@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::script})}"
+>
+  <head>
+    <title>All Your Contacts</title>
+  </head>
+
+  <body>
+    <div id="content">
+      <!-- sidebar : if user is logged in -->
+      <div th:if="${loggedInUser}">
+        <div th:replace="~{user/sidebar :: sidebar}"></div>
+      </div>
+
+      <div class="sm:pl-64 pt-20">
+        <div class="">
+          <h1 class="text-5xl text-center">All Your Contacts</h1>
+          <p class="text-center mb-5">List of all your contacts...</p>
+
+          <div class="contacts_container p-5 bg-white dark:bg-gray-800">
+            <div
+              class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default"
+            >
+              <div th:replace="~{message :: messagebox}"></div>
+
+              <form
+                action=""
+                th:object="${contactSearchForm}"
+                th:action="@{'/user/contacts/search'}"
+              >
+                <div
+                  class="flex p-5 space-x-3 items-center justify-start flex-column flex-wrap md:flex-row space-y-4 md:space-y-0"
+                >
+                  <!-- select box -->
+                  <div>
+                    <select
+                      th:field="*{field}"
+                      id="countries_disabled"
+                      class="block w-full bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs text-fg-disabled dark:bg-gray-700"
+                    >
+                      <option selected value="">Select</option>
+                      <option value="name">Name</option>
+                      <option value="phone">Phone Number</option>
+                      <option value="email">Email</option>
+                    </select>
+                  </div>
+
+                  <!-- search box -->
+                  <label for="input-group-1" class="sr-only">Search</label>
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none"
+                    >
+                      <svg
+                        class="w-4 h-4 text-body"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-width="2"
+                          d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
+                        />
+                      </svg>
+                    </div>
+                    <input
+                      th:field="*{value}"
+                      type="text"
+                      id="input-group-1"
+                      class="block w-full max-w-96 ps-9 pe-3 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body dark:bg-gray-700"
+                      placeholder="Search"
+                    />
+                  </div>
+
+                  <!-- search button -->
+                  <button
+                    type="submit"
+                    class="px-3 py-2 rounded bg-gray-700 text-white"
+                  >
+                    Search
+                  </button>
+                </div>
+              </form>
+              <table
+                th:if="${pageContact.totalElements > 0}"
+                class="w-full text-sm text-left rtl:text-right text-body"
+              >
+                <thead
+                  class="text-sm text-body bg-neutral-secondary-medium border-b border-t border-default-medium"
+                >
+                  <tr>
+                    <th scope="col" class="px-6 py-3 font-medium">Name</th>
+                    <th scope="col" class="px-6 py-3 font-medium">
+                      Contact Number
+                    </th>
+                    <th scope="col" class="px-6 py-3 font-medium">Links</th>
+                    <th scope="col" class="px-6 py-3 font-medium">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    th:object="${c}"
+                    th:each="c : ${pageContact.getContent()}"
+                    class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium"
+                  >
+                    <th
+                      scope="row"
+                      class="flex items-center px-6 py-4 text-heading whitespace-nowrap"
+                    >
+                      <img
+                        onerror="this.src='https://media.istockphoto.com/id/1393750072/vector/flat-white-icon-man-for-web-design-silhouette-flat-illustration-vector-illustration-stock.jpg?s=612x612&w=0&k=20&c=s9hO4SpyvrDIfELozPpiB_WtzQV9KhoMUP9R9gVohoU='"
+                        th:src="@{*{picture}}"
+                        class="w-10 h-10 rounded-full"
+                        src="/docs/images/people/profile-picture-1.jpg"
+                        alt="Jese image"
+                      />
+                      <div class="ps-3">
+                        <div class="text-base font-semibold" th:text="*{name}">
+                          Neil Sims
+                        </div>
+                        <div class="font-normal text-body" th:text="*{email}">
+                          neil.sims@flowbite.com
+                        </div>
+                      </div>
+                    </th>
+                    <td class="px-6 py-4">
+                      <i class="fa-solid fa-phone w-4 h-4"></i>
+                      <span th:text="*{phoneNumber}"></span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center">
+                        <div
+                          th:if="*{favourite}"
+                          class="h-2.5 w-2.5 rounded-full bg-success bg-green-400 me-2"
+                        ></div>
+                        <a th:href="@{*{linkedInLink}}"
+                          ><i class="fa-brands h-5 w-5 fa-linkedin"></i
+                        ></a>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div>
+                        <!-- delete contact -->
+                        <button th:onclick="deleteContact([[${c.id}]])">
+                          <i class="fa-solid fa-trash"></i>
+                        </button>
+
+                        <!-- edit(update) contact -->
+                        <a th:href="@{'/user/contacts/view/' + *{id}}"
+                          ><i class="fa-solid fa-pen"></i
+                        ></a>
+
+                        <!-- view contact details -->
+                        <button th:onclick="loadContactdata([[${c.id}]])">
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- pagination component -->
+              <div
+                th:if="${pageContact.totalElements > 0}"
+                class="pagination_container p-5 flex justify-center"
+              >
+                <nav aria-label="Page navigation example">
+                  <ul class="flex -space-x-px text-sm">
+                    <li th:unless="${pageContact.first}">
+                      <a
+                        th:href="@{'/user/contacts?size=' + ${pageSize} + '&page=' + ${pageContact.number - 1}}"
+                        class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-s-base text-sm px-3 h-10 focus:outline-none"
+                        >Previous</a
+                      >
+                    </li>
+                    <li
+                      th:each="index : ${#numbers.sequence(0, pageContact.totalPages-1)}"
+                    >
+                      <a
+                        th:href="@{'/user/contacts?size='+${pageSize}+'&page='+${index}}"
+                        th:classappend="${index==pageContact.number} ? 'bg-blue-50 dark:bg-gray-600' : 'bg-white dark:bg-gray-800'"
+                        class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading font-medium text-sm w-10 h-10 focus:outline-none"
+                        th:text="${index+1}"
+                        >1</a
+                      >
+                    </li>
+                    <li th:unless="${pageContact.last}">
+                      <a
+                        th:href="@{'/user/contacts?size=' + ${pageSize} + '&page=' + ${pageContact.number + 1}}"
+                        class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-e-base text-sm px-3 h-10 focus:outline-none"
+                        >Next</a
+                      >
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+              <h1
+                class="text-5xl text-center text-red-600"
+                th:if="${pageContact.totalElements == 0}"
+              >
+                No contacts found
+              </h1>
+            </div>
+          </div>
+        </div>
+        <div th:replace="~{user/contact_modals :: contact}"></div>
+      </div>
+    </div>
+
+    <script th:src="@{'/js/contacts.js'}"></script>
+    <script>
+      console.log("Profile page loaded");
+    </script>
+  </body>
+</html>

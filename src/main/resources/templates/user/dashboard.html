@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::script})}">
+<head>
+    <title th:text="${loggedInUser.name + '| Dashboard'}">Home</title>
+</head>
+
+<body>
+    <div id="content">
+
+         <!-- sidebar : if user is logged in -->
+        <div th:if="${loggedInUser}">
+            <div th:replace="~{user/sidebar :: sidebar}"></div>
+        </div>
+
+        <div class="sm:pl-64 pt-20">
+            <div class="flex justify-center flex-col items-center">
+                <h1 class="text-5xl">This is Dashboard page</h1>
+            </div>
+        </div>
+    </div>
+<script>
+    console.log("Profile page loaded");
+</script>
+
+</body>
+</html>

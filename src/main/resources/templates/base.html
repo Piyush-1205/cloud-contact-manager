@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html
+  class="light"
+  lang="en"
+  th:fragment="parent(content, title, script)"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:replace="${title}"></title>
+
+    <!-- flowbite css -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+    <!-- tailwind css (its written below flowbite css, so that our css can overwrite the flowbite wherever necessary (reason given in video at 8:18:20 see some seconds before also for problem))-->
+    <link rel="stylesheet" th:href="@{/css/output.css}" />
+
+    <link rel="stylesheet" th:href="@{'/css/style.css'}" />
+
+    <!-- font awesome link tag from "font aweson cdn libraries" -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="text-gray-900 bg-gray-200 dark:text-white dark:bg-gray-900">
+    <!-- navbar : if user is logged in -->
+    <div th:if="${loggedInUser}">
+      <div th:replace="~{user/user_navbar :: user-navbar}"></div>
+    </div>
+
+    <!-- navbar : if user is not logged in -->
+    <div th:unless="${loggedInUser}">
+      <div th:replace="~{navbar :: navbar}"></div>
+    </div>
+
+    <div>
+      <section th:replace="${content}"></section>
+    </div>
+
+    <!-- flowbite -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script th:src="@{'/js/script.js'}"></script>
+    <th:block th:replace="${script}"></th:block>
+    <!-- <script th:src="@{'/js/admin.js'}"></script> -->
+  </body>
+</html>
